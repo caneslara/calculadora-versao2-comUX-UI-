@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Minha Calculadora</title>
+    <style>
+        /* Centraliza tudo na tela */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        .calculadora {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.3);
+        }
+
+        #visor {
+            background-color: #fff;
+            height: 60px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 15px;
+            font-size: 2rem;
+            font-family: sans-serif;
+            border-radius: 5px;
+        }
+
+        .teclado {
+            display: grid; /* Ativa o Grid */
+            grid-template-columns: repeat(4, 1fr); /* 4 colunas */
+            gap: 10px; /* Espaço entre botões */
+            max-width: 300px;
+        }
+
+        button {
+            padding: 20px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #eee;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #ddd;
+        }
+
+        /* Cor diferente para o botão de igual */
+        .btn-igual {
+            background-color: orange;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculadora">
+        <div id="visor">0</div>
+
+        <div class="teclado">
+            <button onclick="limpar()">AC</button>
+            <button onclick="digitar('(')">(</button>
+            <button onclick="digitar(')')">)</button>
+            <button onclick="digitar('/')">/</button>
+
+            <button onclick="digitar('7')">7</button>
+            <button onclick="digitar('8')">8</button>
+            <button onclick="digitar('9')">9</button>
+            <button onclick="digitar('*')">*</button>
+
+            <button onclick="digitar('4')">4</button>
+            <button onclick="digitar('5')">5</button>
+            <button onclick="digitar('6')">6</button>
+            <button onclick="digitar('-')">-</button>
+
+            <button onclick="digitar('1')">1</button>
+            <button onclick="digitar('2')">2</button>
+            <button onclick="digitar('3')">3</button>
+            <button onclick="digitar('+')">+</button>
+
+            <button onclick="digitar('0')">0</button>
+            <button onclick="digitar('.')">.</button>
+            <button onclick="apagar()">Del</button>
+            <button class="btn-igual" onclick="Calcular()">=</button>
+        </div>
+    </div>
+
+    <script>
+        // JEITO CERTO de pegar o visor:
+        const visor = document.getElementById("visor");
+
+        function digitar(valor) {
+            if (visor.innerText === "0") {
+                visor.innerText = valor;
+            } else {
+                visor.innerText += valor;
+            }
+        }
+
+        function limpar() {
+            visor.innerText = "0";
+        }
+
+        function apagar() {
+            let atual = visor.innerText;
+            visor.innerText = atual.substring(0, atual.length - 1);
+            if (visor.innerText === "") visor.innerText = "0";
+        }
+
+        function Calcular() {
+            try {
+                // eval faz a conta mágica
+                visor.innerText = eval(visor.innerText);
+            } catch {
+                visor.innerText = "Erro";
+            }
+        }
+    </script>
+
+</body>
+</html>
